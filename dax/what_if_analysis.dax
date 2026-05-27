@@ -1,0 +1,30 @@
+// ==========================================
+// SCENARIO SIMULATION & WHAT-IF PARAMETERS
+// ==========================================
+
+// Selected Price Adjustment % from parameter slider
+// Defaults to 0% (no adjustment) if no selection is made
+Price Adjustment Selection = 
+SELECTEDVALUE(
+    'Price Adjustment'[Price Adjustment %],
+    0.00
+)
+
+// Simulated Price per Unit
+Adjusted Unit Price = 
+DimProduct[ProductPrice] * (1 + [Price Adjustment Selection])
+
+// Simulated Adjusted Revenue
+Adjusted Revenue = 
+SUMX(
+    FactSales,
+    FactSales[OrderQuantity] * [Adjusted Unit Price]
+)
+
+// Simulated Adjusted Profit
+Adjusted Profit = 
+[Adjusted Revenue] - [Total Cost]
+
+// Profit Difference (Simulated vs. Actual)
+Profit Delta = 
+[Adjusted Profit] - [Total Profit]

@@ -1,0 +1,41 @@
+// ==========================================
+// TIME INTELLIGENCE MEASURES
+// ==========================================
+
+// Revenue Year-to-Date (YTD)
+Revenue YTD = 
+TOTALYTD(
+    [Total Revenue],
+    DimDate[Date]
+)
+
+// Revenue Previous Month
+Revenue PM = 
+CALCULATE(
+    [Total Revenue],
+    DATEADD(DimDate[Date], -1, MONTH)
+)
+
+// Revenue Month-over-Month (MoM) Growth
+Revenue MoM Growth = 
+[Total Revenue] - [Revenue PM]
+
+// Revenue Month-over-Month (MoM) Growth %
+Revenue MoM Growth % = 
+DIVIDE(
+    [Revenue MoM Growth],
+    [Revenue PM],
+    0
+)
+
+// Rolling 90-Day Revenue
+Rolling 90-Day Revenue = 
+CALCULATE(
+    [Total Revenue],
+    DATESINPERIOD(
+        DimDate[Date],
+        MAX(DimDate[Date]),
+        -90,
+        DAY
+    )
+)
